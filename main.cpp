@@ -1,6 +1,6 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
-#include "Numerical_Game.h"
+#include "Numerical_XO_Game.h"
 #include "Ultimate_XO_Game.h"
 #include <iostream>
 
@@ -36,8 +36,8 @@ int main() {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "2. Numerical X-O (3x3)\n"
+            << "1. Classic X-O\n"
+            << "2. Numerical X-O\n"
             << "3. Ultimate X-O\n"
             << "0. Exit\n"
             << "Choose a game: ";

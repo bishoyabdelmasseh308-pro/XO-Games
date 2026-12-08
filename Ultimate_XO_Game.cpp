@@ -77,7 +77,6 @@ bool UltimateBoard::update_board(const bgf::Move<char>& move) {
         small_status[b] = DRAWN;
     }
 
-    // the cell position inside the small board decides the next small board
     int target = (x % 3) * 3 + (y % 3);
     if (small_status[target] != BLANK) {
         next_board = -1;
@@ -136,7 +135,6 @@ std::vector<bgf::Move<char>> UltimateBoard::get_valid_moves(char symbol) const {
 std::vector<std::vector<char>> UltimateBoard::get_display_matrix() const {
     std::vector<std::vector<char>> shown = board;
 
-    // a finished small board is shown filled with its winner ('-' for a draw)
     for (int b = 0; b < 9; ++b) {
         if (small_status[b] == BLANK) continue;
 
@@ -160,7 +158,6 @@ char UltimateSmartPlayer::opponent_symbol() const {
     return (this->symbol == 'X') ? 'O' : 'X';
 }
 
-// used when the search reaches MAX_DEPTH: small boards I own minus small boards the opponent owns
 int UltimateSmartPlayer::evaluate(const bgf::Board<char>& state) const {
     const UltimateBoard* ub = dynamic_cast<const UltimateBoard*>(&state);
     if (!ub) return 0;
@@ -173,7 +170,6 @@ int UltimateSmartPlayer::evaluate(const bgf::Board<char>& state) const {
     return score;
 }
 
-// minimax with alpha-beta pruning, score is from the AI's point of view
 int UltimateSmartPlayer::minimax(const bgf::Board<char>& state, int depth, int alpha, int beta, bool is_maximizing) const {
     bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
