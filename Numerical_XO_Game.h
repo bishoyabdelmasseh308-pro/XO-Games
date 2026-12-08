@@ -5,13 +5,12 @@
 #include <array>
 #include <memory>
 #include <optional>
-#include <string>
 #include <vector>
 
 class NumericalBoard : public bgf::Board<int> {
 private:
     static constexpr int BLANK = 0;
-    std::vector<bool> used_numbers; // index 1..9
+    std::vector<bool> used_numbers;
 
     bool is_allowed_for_symbol(int num, int player_symbol) const;
     bool has_line_sum_15() const;

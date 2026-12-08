@@ -8,8 +8,7 @@ NumericalBoard::NumericalBoard()
     : bgf::Board<int>(3, 3, BLANK), used_numbers(10, false) {
 }
 
-// Convention: player_symbol == 1 -> Odd numbers (1, 3, 5, 7, 9)
-//             player_symbol == 2 -> Even numbers (2, 4, 6, 8)
+
 bool NumericalBoard::is_allowed_for_symbol(int num, int player_symbol) const {
     if (num < 1 || num > 9) return false;
     if (player_symbol == 1) return (num % 2 == 1);
