@@ -1,0 +1,22 @@
+SECTION:       S35,36
+
+ZIP_FILE:      A3_S35,36_Part1_Mahetab_20250166_20250459_20251082_20251476.zip
+
+ID1:           20250166
+NAME1:         Joerjious Ayman Gad
+FILES1:        Ultimate_XO_Game.cpp, Framework description
+
+ID2:           20250459
+NAME2:         Fady Maged Fawzy
+FILES2:        Ultimate_XO_Game.h, Ultimate_XO_Game.cpp
+
+ID3:           20251082
+NAME3:         Bishoy Abd El-Masseh Eprahiem
+FILES3:        UML Class Diagram, main.cpp
+
+ID4:           20251476
+NAME4:         Warda Adbelnour Nageb
+FILES4:        Numerical_XO_Game.h, Numerical_XO_Game.cpp
+
+GITHUB:        https://github.com/wardaabdelnour/games-assignment.git
+

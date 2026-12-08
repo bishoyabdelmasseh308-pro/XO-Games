@@ -8,7 +8,7 @@ add_executable(Assignment_3__XO_Games main.cpp
         XO_Game.h
         XO-Windows.cpp
         BoardGame_Framework.h
-        "ulitmate game.cpp"
+        "Ultimate_XO_Game.cpp"
         "Ultimate_XO_Game.h"
-        Numerical_Game.h
-        "numrical Game.cpp")
+        Numerical_XO_Game.h
+        "Numrical_XO_Game.cpp")
