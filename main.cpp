@@ -22,14 +22,14 @@ void play_numeric_xo() {
     game.run();
 }
 
-// void play_ultimate_xo() {
-//     auto ui = std::make_shared<UltimateConsoleUI>();
-//     auto board = std::make_shared<UltimateBoard>();
-//     auto players = ui->setup_players();
-//
-//     bgf::GameEngine<char> game(board, players, ui);
-//     game.run();
-// }
+void play_ultimate_xo() {
+    auto board = std::make_shared<UltimateBoard>();
+    auto ui = std::make_shared<UltimateConsoleUI>(board);
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -58,9 +58,9 @@ int main() {
             case 2:
                 play_numeric_xo();
                 break;
-            // case 3:
-            //     play_ultimate_xo();
-            //     break;
+            case 3:
+                play_ultimate_xo();
+                break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
                 break;
