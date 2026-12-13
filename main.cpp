@@ -2,6 +2,7 @@
 #include "XO_Game.h"
 #include "Numerical_XO_Game.h"
 #include "Ultimate_XO_Game.h"
+#include "Misère_XO.h"
 #include <iostream>
 
 void play_xo() {
@@ -31,14 +32,24 @@ void play_ultimate_xo() {
     game.run();
 }
 
+void play_misère_xo() {
+    auto ui = std::make_shared<MisèreConsolUI>();
+    auto board = std::make_shared<MisèreBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
-            << "1. Classic X-O\n"
-            << "2. Numerical X-O\n"
-            << "3. Ultimate X-O\n"
+            << "1. Classic XO\n"
+            << "2. Numerical XO\n"
+            << "3. Ultimate XO\n"
+            << "4. Misere XO\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -60,6 +71,9 @@ int main() {
                 break;
             case 3:
                 play_ultimate_xo();
+                break;
+            case 4:
+                play_misère_xo();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
