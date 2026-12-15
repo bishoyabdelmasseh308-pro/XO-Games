@@ -9,6 +9,7 @@
 #include "Infinity_Game.h"
 #include "SUS_Game.h"
 #include "Word_XO_Game.h"
+#include "diamond_xo.h"
 #include <iostream>
 
 void play_xo() {
@@ -92,6 +93,15 @@ void play_word_xo() {
     game.run();
 }
 
+void play_diamond_xo() {
+    auto board = std::make_shared<DiamondBoard>();
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -106,6 +116,7 @@ int main() {
             << "7. 5x5 XO\n"
             << "8. Infinity XO\n"
             << "9. Word XO\n"
+            << "10. Diamond XO\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -145,6 +156,9 @@ int main() {
                 break;
             case 9:
                 play_word_xo();
+                break;
+            case 10:
+                play_diamond_xo();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";

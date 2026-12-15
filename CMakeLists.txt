@@ -23,4 +23,6 @@ add_executable(Assignment_3__XO_Games main.cpp
         SUS_Game.cpp
         SUS_Game.h
         Word_XO_Game.cpp
-        Word_XO_Game.h)
+        Word_XO_Game.h
+        diamond_xo.cpp
+        diamond_xo.h)
