@@ -86,6 +86,10 @@ void play_infinity_game() {
 
 void play_word_xo() {
     auto board = std::make_shared<WordBoard>("dic.txt");
+    if (!board->dictionary_loaded()) {
+        std::cout << "Dictionary not loaded!\n";
+        return ;
+    }
     auto ui = std::make_shared<WordConsoleUI>();
     auto players = ui->setup_players();
 
