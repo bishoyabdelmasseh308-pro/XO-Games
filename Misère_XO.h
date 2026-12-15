@@ -13,6 +13,7 @@ public:
     MisèreBoard();
 
     bool update_board(const bgf::Move<char>& move) override;
+    bool undo_move(const bgf::Move<char> &move) override;
     bool is_win(const bgf::Player<char> &player) const override;
     bool is_lose(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
@@ -21,6 +22,14 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
+class MisèreMinimax : public bgf::Player<char> {
+    char opponent_symbol() const;
+    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+public:
+    MisèreMinimax(std::string name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
+
+};
 
 class MisèreConsolUI : public bgf::ConsoleUI<char> {
 public:
