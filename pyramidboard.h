@@ -1,8 +1,9 @@
-
 #ifndef PYRAMID_BOARD_H
 #define PYRAMID_BOARD_H
 
-class PyramidBoard
+#include "BoardGame_Framework.h"
+
+class PyramidBoard : public bgf::Board<char>
 {
 private:
     static const int CELL_COUNT = 9;
@@ -25,7 +26,13 @@ public:
     bool isFull() const;
 
     void reset();
+
+    // bgf::Board interface
+    bool update_board(const bgf::Move<char>& move) override;
+
+    bool is_win(const bgf::Player<char>& player) const override;
+
+    bool is_draw(const bgf::Player<char>& player) const override;
 };
 
 #endif
-

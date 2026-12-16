@@ -25,4 +25,16 @@ add_executable(Assignment_3__XO_Games main.cpp
         Word_XO_Game.cpp
         Word_XO_Game.h
         diamond_xo.cpp
-        diamond_xo.h)
+        diamond_xo.h
+        player.h
+        pyramidboard.h
+        pyramidboard.h
+        pyramid_game.cpp
+        4x4_XO.cpp
+        4x4_XO.h
+        4x4_board.h
+)
+
+set_source_files_properties(pyramid_game.cpp PROPERTIES COMPILE_DEFINITIONS main=pyramid_main)
+set_source_files_properties(4x4_XO.cpp PROPERTIES COMPILE_DEFINITIONS main=fourbyfour_main)
+configure_file(dic.txt ${CMAKE_BINARY_DIR}/dic.txt COPYONLY)
