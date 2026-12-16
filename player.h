@@ -1,22 +1,13 @@
 #pragma once
-
-#ifndef PLAYER_H
-#define PLAYER_H
-
 #include <string>
+#include "BoardGame_Framework.h"
 
-class Player
+class Player : public bgf::Player<char>
 {
-private:
-    std::string _name;
-    char _symbol;
-
 public:
-    Player(const std::string& name, char symbol);
+    Player(const std::string& name, char symbol)
+        : bgf::Player<char>(name, symbol, bgf::PlayerType::HUMAN) {}
 
-    std::string getName() const;
-    char getSymbol() const;
+    std::string getName() const { return get_name(); }
+    char getSymbol() const { return get_symbol(); }
 };
-
-#endif
-

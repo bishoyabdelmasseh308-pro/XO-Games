@@ -8,7 +8,6 @@
 #include "Word_XO_Game.h"
 #include "Infinity_Game.h"
 #include "SUS_Game.h"
-#include "Word_XO_Game.h"
 #include "diamond_xo.h"
 #include <iostream>
 
@@ -107,6 +106,9 @@ void play_diamond_xo() {
 }
 
 int main() {
+    int pyramid_main();
+    int fourbyfour_main();
+
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
@@ -121,6 +123,8 @@ int main() {
             << "8. Infinity XO\n"
             << "9. Word XO\n"
             << "10. Diamond XO\n"
+            << "11. Pyramind XO\n"
+            << "12. 4x4 XO\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -163,6 +167,14 @@ int main() {
                 break;
             case 10:
                 play_diamond_xo();
+                break;
+            case 11:
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                pyramid_main();
+                break;
+            case 12:
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                fourbyfour_main();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
